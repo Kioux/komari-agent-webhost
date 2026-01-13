@@ -1,6 +1,57 @@
 # komari-agent-webhost
 使用解释型语言写的komari探针，适用于限制执行二进制探针的虚拟主机环境。
-## 使用说明
+
+## 🎯 项目简介
+
+本项目提供了两个版本的 Komari 监控探针：
+
+### Python 版本 (`/py`)
+- ✅ 完整功能：WebSocket 实时通信、远程命令执行、远程终端
+- ✅ 适用于：VPS、独立服务器、支持 Python 的环境
+- 📦 依赖：Python 3.7+, aiohttp, websockets, psutil
+- 📖 文档：[Python 版本使用说明](#python-版本)
+
+### PHP 版本 (`/php`) ⭐ 新增
+- ✅ 零依赖：纯 PHP 实现，无需任何扩展
+- ✅ 适用于：虚拟主机、站长公益主机、限制环境
+- ✅ 完整监控：CPU、内存、磁盘、网络等系统信息
+- 📦 要求：PHP 7.0+
+- 📖 文档：[README-PHP.md](README-PHP.md) | [快速开始](#php-版本)
+
+## 🚀 快速开始
+
+### Python 版本
+
+```bash
+# 安装依赖
+pip install aiohttp websockets psutil
+
+# 运行
+python py/komari-agent-python.py \
+  --http-server https://dash.mercu.pp.ua \
+  --token YOUR_TOKEN
+```
+
+### PHP 版本
+
+```bash
+# 直接运行（无需依赖）
+php php/komari-agent-php.php \
+  --http-server https://dash.mercu.pp.ua \
+  --token YOUR_TOKEN
+
+# 或使用交互式脚本
+cd php && ./example-run.sh
+```
+
+**详细文档**：
+- Python 版本：继续阅读下方内容
+- PHP 版本：查看 [README-PHP.md](README-PHP.md)
+
+---
+
+## Python 版本使用说明
+
 ## ⚙️ 命令行选项
 
 | 参数 | 描述 |
