@@ -1,6 +1,59 @@
 # komari-agent-webhost
 使用解释型语言写的komari探针，适用于限制执行二进制探针的虚拟主机环境。
-## 使用说明
+
+## 📦 可用版本
+
+本项目提供两个版本的监控探针：
+
+### Python 版本 (推荐功能完整)
+
+- ✅ **完整功能**：支持 WebSocket 实时上报、远程命令执行、远程终端
+- ✅ **高频监控**：支持每秒上报实时数据
+- ⚠️ **依赖要求**：需要安装 Python 3 和相关库
+- 📂 **位置**：[`/py/komari-agent-python.py`](/py/)
+
+**适用场景**：有完整 Python 环境的 VPS、云主机
+
+### PHP 版本 (虚拟主机友好)
+
+- ✅ **无需依赖**：纯 PHP 实现，无需安装任何扩展
+- ✅ **虚拟主机兼容**：适配限制环境，如站长公益主机
+- ✅ **简单部署**：配合 cron 定期运行即可
+- ⚠️ **功能简化**：仅支持基础信息上报，不支持 WebSocket 和远程控制
+- 📂 **位置**：[`/php/komari-agent-php.php`](/php/)
+- 📖 **文档**：[PHP 版本使用说明](/php/README-PHP.md)
+
+**适用场景**：限制执行二进制的虚拟主机、不支持 Python 的主机环境
+
+## 快速开始
+
+### Python 版本
+
+```bash
+# 安装依赖
+pip install -r py/requirements.txt
+
+# 运行
+python3 py/komari-agent-python.py \
+  --http-server https://dash.mercu.pp.ua \
+  --token YOUR_TOKEN
+```
+
+### PHP 版本
+
+```bash
+# 直接运行（单次上报）
+php php/komari-agent-php.php \
+  --http-server https://dash.mercu.pp.ua \
+  --token YOUR_TOKEN
+
+# 配合 cron 定期运行（推荐）
+# 添加到 crontab（每 5 分钟）
+*/5 * * * * php /path/to/php/komari-agent-php.php --http-server https://dash.mercu.pp.ua --token YOUR_TOKEN
+```
+
+## Python 版本使用说明
+
 ## ⚙️ 命令行选项
 
 | 参数 | 描述 |
